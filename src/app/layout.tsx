@@ -71,7 +71,7 @@ const structuredData = {
   alternateName: "Summit AI Automation Services",
   url: siteUrl,
   logo: `${siteUrl}/summit-logo-gold.png`,
-  image: `${siteUrl}/about/office.jpg`,
+  image: `${siteUrl}/og-image.png`,
   description:
     "Summit Automates builds practical AI automation systems for customer communication (WhatsApp), recruitment and HR, CRM and marketing, document verification and security, workforce and operations, AI voice agents, and custom software.",
   email: contactEmail,
