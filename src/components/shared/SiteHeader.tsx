@@ -287,7 +287,7 @@ export function SiteHeader() {
         {/* LOGO */}
         <Link aria-label="Summit Automates home" className="flex items-center gap-3" href="/">
           <Image
-            alt="Summit AI Automation"
+            alt="Summit Automates logo"
             className="h-10 w-auto sm:h-11"
             height={549}
             priority
@@ -295,9 +295,9 @@ export function SiteHeader() {
             width={1012}
           />
           <div className="hidden sm:block">
-            <p className="text-sm font-medium text-white">Summit AI Automation</p>
+            <p className="text-sm font-medium text-white">Summit Automates</p>
             <p className="mono text-xs uppercase tracking-[0.2em] text-slate-400">
-              SUMMITAUTOMATES
+              AI Automation
             </p>
           </div>
         </Link>

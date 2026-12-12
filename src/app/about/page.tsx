@@ -3,19 +3,20 @@ import { BookOpen, ClipboardCheck, KeyRound, MessageSquareText, Rocket, ShieldCh
 import Link from "next/link";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
-import { googleReviewUrl, siteUrl } from "@/lib/site-content";
+import { defaultOgImage, googleReviewUrl, siteUrl } from "@/lib/site-content";
 import { founders, team } from "@/lib/team";
 
 export const metadata: Metadata = {
-  title: "About Summit Automates | AI Automation for Real Business Operations",
+  title: "About Summit Automates | AI Automation in Islamabad",
   description:
-    "Summit Automates is a focused AI automation studio that builds practical, business-ready systems for customer handling, recruitment, lead management, document workflows, and operations tracking.",
+    "Summit Automates is an AI automation studio in Islamabad, Pakistan, building systems for customer handling, recruitment, leads, documents, and operations.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Summit Automates",
     description:
       "We build AI automation that solves the day-to-day operational headaches of real businesses — not abstract demos.",
     url: `${siteUrl}/about`,
+    images: [defaultOgImage],
     type: "website",
   },
   keywords: [

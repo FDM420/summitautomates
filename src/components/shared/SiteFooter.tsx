@@ -1,4 +1,14 @@
-import { contactEmail, googleReviewUrl } from "@/lib/site-content";
+import {
+  brandName,
+  businessPhone,
+  businessPhoneDisplay,
+  contactEmail,
+  googleMapsUrl,
+  googleReviewUrl,
+  legalName,
+  listingName,
+  officeAddressDisplay,
+} from "@/lib/site-content";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -39,14 +49,14 @@ export function SiteFooter() {
         <div>
           <Link className="flex items-center gap-3" href="/">
             <Image
-              alt="Summit AI Automation"
+              alt="Summit Automates logo"
               className="h-11 w-auto"
               height={549}
               src="/summit-logo-gold.png"
               width={1012}
             />
             <div>
-              <p className="text-sm font-medium text-white">Summit AI Automation</p>
+              <p className="text-sm font-medium text-white">{brandName}</p>
               <p className="mono text-xs uppercase tracking-[0.2em] text-slate-400">
                 Automation Command Center
               </p>
@@ -62,6 +72,21 @@ export function SiteFooter() {
           >
             {contactEmail}
           </a>
+          {/* Name, address, phone — visible and identical to the schema.org data
+              and the Google Business Profile (search + AI engines cross-check). */}
+          <address className="mt-4 space-y-1 text-sm not-italic leading-6 text-slate-400">
+            <p className="text-slate-300">{listingName}</p>
+            <p>
+              <a className="transition hover:text-white" href={googleMapsUrl} rel="noopener noreferrer" target="_blank">
+                {officeAddressDisplay}
+              </a>
+            </p>
+            <p>
+              <a className="transition hover:text-white" href={`tel:${businessPhone}`}>
+                {businessPhoneDisplay}
+              </a>
+            </p>
+          </address>
         </div>
 
         {/* Services */}
@@ -133,7 +158,7 @@ export function SiteFooter() {
       <div className="border-t border-white/8">
         <div className="section-shell flex flex-col items-start justify-between gap-3 py-6 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} Summit Automates — a brand of Summit Systems (Pvt) Ltd.
+            © {new Date().getFullYear()} {brandName} — a brand of {legalName}.
           </p>
           <p className="mono uppercase tracking-[0.2em]">Built with care · v2026.05</p>
         </div>

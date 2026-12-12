@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { SERVICE_MODULES_BY_SLUG } from "@/lib/services-config";
 import { AiDocumentHeroScene } from "./AiDocumentHeroScene";
 import { AiVideoHeroScene } from "./AiVideoHeroScene";
@@ -122,7 +124,10 @@ type ServiceHeroProps = {
 
 export function ServiceHero({ slug, title, description }: ServiceHeroProps) {
   const svc = SERVICE_MODULES_BY_SLUG[slug];
-  if (!svc) return null;
+  // Services without a module config (e.g. ai-automation, workflow-automation)
+  // used to render no hero at all — no headline for visitors and no <h1> for
+  // search engines. Fall back to a plain, on-brand hero instead.
+  if (!svc) return <FallbackServiceHero description={description} title={title} />;
   return (
     <ServiceHeroShell
       description={description}
@@ -133,5 +138,39 @@ export function ServiceHero({ slug, title, description }: ServiceHeroProps) {
       stats={STATS_BY_SLUG[slug]}
       title={title}
     />
+  );
+}
+
+function FallbackServiceHero({ title, description }: { title?: string; description?: string }) {
+  return (
+    <section className="section-shell relative pt-10 sm:pt-14 lg:pt-20">
+      <div className="flex max-w-4xl flex-col gap-6">
+        <h1 className="text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl sm:tracking-[-0.045em] lg:text-[3.4rem]">
+          {title}
+        </h1>
+        {description ? (
+          <p className="max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">{description}</p>
+        ) : null}
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Link
+            className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-slate-950 transition hover:scale-[1.02] active:scale-[0.99]"
+            href="#contact"
+            style={{
+              background: "linear-gradient(120deg, #e9c878, #f6e2a8)",
+              boxShadow: "0 18px 50px rgba(233, 200, 120, 0.32)",
+            }}
+          >
+            Book a Discovery Call
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            className="inline-flex items-center justify-center rounded-full border border-white/14 bg-white/6 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-white/10 active:scale-[0.99]"
+            href="#workflow"
+          >
+            View Workflow
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }

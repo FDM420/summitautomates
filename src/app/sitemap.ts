@@ -7,7 +7,9 @@ import { siteUrl } from "@/lib/site-content";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // A real content date, not the build time. Stamping every URL with "now" on
+  // each deploy teaches Google to ignore lastmod. Bump this when page copy changes.
+  const now = new Date("2026-12-12");
   return [
     // Core pages
     { url: siteUrl, lastModified: now, changeFrequency: "weekly", priority: 1 },

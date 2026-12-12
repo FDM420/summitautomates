@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
-import { contactEmail, siteKeywords, siteUrl, whatsappNumber } from "@/lib/site-content";
+import {
+  areaServedCountries,
+  brandName,
+  businessPhone,
+  contactEmail,
+  defaultOgImage,
+  googleMapsUrl,
+  legalName,
+  officeAddress,
+  officeGeo,
+  siteKeywords,
+  siteUrl,
+} from "@/lib/site-content";
 import { FloatingContactButtons } from "@/components/shared/FloatingContactButtons";
 import "./globals.css";
 
@@ -17,10 +29,10 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Summit AI Automation Services | AI Automation Services for Business Operations",
+  title: "AI Automation Company in Pakistan | Summit Automates",
   description:
-    "Summit AI Automation Services helps businesses automate customer support, WhatsApp communication, lead follow-up, recruitment, document checks, reporting, and daily operations with clear, practical AI systems.",
-  applicationName: "Summit AI Automation Services",
+    "Summit Automates builds AI automation for WhatsApp, CRM, recruitment, documents and daily operations, for businesses in Pakistan and the Gulf. Free audit.",
+  applicationName: brandName,
   keywords: siteKeywords,
   alternates: {
     canonical: "/",
@@ -28,26 +40,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: "Summit AI Automation Services | AI Automation Services for Business Operations",
+    title: "AI Automation Company in Pakistan | Summit Automates",
     description:
-      "Clear, business-focused AI automation for customer handling, lead management, recruitment, operations, dashboards, and workflow systems.",
-    siteName: "Summit AI Automation Services",
+      "Practical AI automation for customer handling, lead management, recruitment, documents, operations, and dashboards.",
+    siteName: brandName,
     locale: "en_US",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Summit AI Automation — AI Automation, Workflow Automation, Digital Transformation, Custom Software & Smart Systems",
-      },
-    ],
+    images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Summit AI Automation Services",
+    title: "AI Automation Company in Pakistan | Summit Automates",
     description:
-      "AI automation services for customer support, recruitment, lead management, operations, and business workflows.",
-    images: ["/og-image.png"],
+      "AI automation for customer support, recruitment, lead management, operations, and business workflows.",
+    images: [defaultOgImage.url],
   },
   robots: {
     index: true,
@@ -66,33 +71,29 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${siteUrl}/#organization`,
-  name: "Summit Automates",
-  legalName: "Summit Systems (Private) Limited",
-  alternateName: "Summit AI Automation Services",
+  name: brandName,
+  legalName,
+  alternateName: ["Summit AI Automation Services", "Summit Systems Pvt Ltd"],
   url: siteUrl,
   logo: `${siteUrl}/summit-logo-gold.png`,
   image: `${siteUrl}/og-image.png`,
   description:
     "Summit Automates builds practical AI automation systems for customer communication (WhatsApp), recruitment and HR, CRM and marketing, document verification and security, workforce and operations, AI voice agents, and custom software.",
   email: contactEmail,
-  telephone: `+${whatsappNumber}`,
+  telephone: businessPhone,
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Building 65, CBT Tower, Executive Block, Gulberg Greens",
-    addressLocality: "Islamabad",
-    addressRegion: "Islamabad Capital Territory",
-    addressCountry: "PK",
+    ...officeAddress,
   },
-  areaServed: [
-    { "@type": "Country", name: "Pakistan" },
-    { "@type": "Country", name: "United States" },
-    { "@type": "Country", name: "United Kingdom" },
-    { "@type": "Country", name: "United Arab Emirates" },
-    { "@type": "Country", name: "Saudi Arabia" },
-    { "@type": "Country", name: "Canada" },
-    { "@type": "Country", name: "Australia" },
-  ],
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: officeGeo.latitude,
+    longitude: officeGeo.longitude,
+  },
+  hasMap: googleMapsUrl,
+  sameAs: [googleMapsUrl],
+  areaServed: areaServedCountries.map((name) => ({ "@type": "Country", name })),
   knowsAbout: [
     "AI automation",
     "Workflow automation",
@@ -109,7 +110,7 @@ const structuredData = {
   ],
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: `+${whatsappNumber}`,
+    telephone: businessPhone,
     email: contactEmail,
     contactType: "customer service",
     availableLanguage: ["en", "ur"],
@@ -120,8 +121,8 @@ const websiteStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${siteUrl}/#website`,
-  name: "Summit AI Automation Services",
-  alternateName: "Summit Automates",
+  name: brandName,
+  alternateName: "Summit AI Automation Services",
   url: siteUrl,
   description:
     "AI automation, workflow automation, digital transformation, custom software, and smart systems for business operations.",

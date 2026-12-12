@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/shared/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { industries, industriesBySlug } from "@/lib/industries";
 import { servicePages } from "@/lib/service-pages";
-import { siteUrl } from "@/lib/site-content";
+import { defaultOgImage, siteUrl } from "@/lib/site-content";
 
 export function generateStaticParams() {
   return industries.map((industry) => ({ slug: industry.slug }));
@@ -30,6 +30,7 @@ export async function generateMetadata({
       title: industry.hero,
       description: industry.metaDescription,
       url: `${siteUrl}/industries/${industry.slug}`,
+      images: [defaultOgImage],
       type: "website",
     },
   };

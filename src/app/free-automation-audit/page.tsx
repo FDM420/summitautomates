@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
-import { contactEmail, siteUrl, whatsappNumber } from "@/lib/site-content";
+import { contactEmail, defaultOgImage, siteUrl, whatsappNumber } from "@/lib/site-content";
 
 const calendarUrl = process.env.NEXT_PUBLIC_CALENDAR_URL?.trim();
 
 export const metadata: Metadata = {
-  title: "Free Workflow Automation Audit | Summit AI Automation Services",
+  title: "Free Workflow Automation Audit | Summit Automates",
   description:
-    "Book a free workflow automation audit. Summit maps your repeated manual tasks, shows which ones AI automation can remove, and gives you a prioritized plan — no cost, no obligation.",
+    "Book a free workflow automation audit. Summit maps your repeated manual tasks, shows which ones AI can remove, and gives you a prioritized plan. No obligation.",
   keywords: [
     "free workflow automation audit",
     "free automation assessment",
@@ -19,10 +19,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/free-automation-audit" },
   openGraph: {
-    title: "Free Workflow Automation Audit | Summit AI Automation Services",
+    title: "Free Workflow Automation Audit | Summit Automates",
     description:
       "Get a free audit of your business workflows. We map the manual work, show what AI automation can remove, and hand you a prioritized plan.",
     url: `${siteUrl}/free-automation-audit`,
+    images: [defaultOgImage],
     type: "website",
   },
   robots: { index: true, follow: true },

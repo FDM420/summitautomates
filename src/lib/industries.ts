@@ -28,7 +28,7 @@ export const industries: Industry[] = [
     name: "Recruitment Agencies",
     hero: "AI automation for recruitment agencies",
     metaDescription:
-      "Summit builds recruitment automation for agencies — CV screening, candidate pipelines, interview scheduling, document checks, and onboarding handoff in one connected workflow.",
+      "Summit builds recruitment automation for agencies: CV screening, candidate pipelines, interview scheduling, document checks, and onboarding handoff.",
     intro:
       "Recruitment agencies juggle CVs, interviews, document checks, and client updates across spreadsheets and inboxes. Summit replaces that scramble with a connected pipeline — AI screens CVs, scores candidates, books interviews, and pushes shortlists to your client team automatically.",
     pains: [

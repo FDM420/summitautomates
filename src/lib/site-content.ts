@@ -15,7 +15,7 @@ export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "admin@summ
 
 // WhatsApp contact number in international format (country code, digits only —
 // no "+", spaces, or dashes) as required by wa.me links.
-export const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "923069555536";
+export const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "46727676973";
 
 // Dedicated WhatsApp Cloud API number — the automated "live agent". Messages
 // sent here are answered by the webhook (src/app/api/whatsapp/webhook) once the
@@ -30,6 +30,56 @@ export const liveAgentNumber =
 export const googleReviewUrl =
   process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ??
   "https://search.google.com/local/writereview?placeid=ChIJhV-jccyV3zgR6NAEozCLDlU";
+
+// ── Business facts (NAP) ────────────────────────────────────────────────────
+// Single source for page titles, schema.org data, the footer, and llms.txt.
+// Search engines and AI assistants cross-check these against the Google
+// Business Profile — keep them identical to it, character for character.
+export const brandName = "Summit Automates";
+export const legalName = "Summit Systems (Private) Limited";
+// Name exactly as it appears on the Google Business Profile — used in the
+// visible NAP block so the site matches the listing character for character.
+export const listingName = "Summit Systems Pvt Ltd";
+
+// Official business phone (E.164). Deliberately separate from whatsappNumber so
+// changing the WhatsApp button never silently changes the business's listed phone.
+export const businessPhone = "+46727676973";
+export const businessPhoneDisplay = "+46 72 767 6973";
+
+// Office — matches the active Google Business Profile ("Summit Systems Pvt Ltd").
+export const officeAddress = {
+  streetAddress: "House 55, Street 96, I-8/4",
+  addressLocality: "Islamabad",
+  addressRegion: "Islamabad Capital Territory",
+  postalCode: "44000",
+  addressCountry: "PK",
+};
+export const officeAddressDisplay = "House 55, Street 96, I-8/4, Islamabad, 44000, Pakistan";
+export const officeGeo = { latitude: 33.660065, longitude: 73.075691 };
+export const googleMapsUrl = "https://www.google.com/maps?cid=6128989183907516648";
+
+export const areaServedCountries = [
+  "Pakistan",
+  "United Arab Emirates",
+  "Saudi Arabia",
+  "Qatar",
+  "Oman",
+  "Kuwait",
+  "Bahrain",
+  "United States",
+  "United Kingdom",
+  "Canada",
+  "Australia",
+];
+
+// Default social preview image. Pages that define their own `openGraph` block
+// must include this explicitly — Next.js drops the root image otherwise.
+export const defaultOgImage = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Summit Automates — AI automation for business operations",
+};
 
 export const siteKeywords = [
   "AI automation services",

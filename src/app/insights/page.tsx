@@ -4,18 +4,19 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { insights } from "@/lib/insights";
-import { siteUrl } from "@/lib/site-content";
+import { defaultOgImage, siteUrl } from "@/lib/site-content";
 
 export const metadata: Metadata = {
-  title: "Insights | Summit AI Automation",
+  title: "AI Automation Insights | Summit Automates",
   description:
     "Field notes from building AI automation in production — playbooks, strategy, implementation patterns, and case patterns from real Summit rollouts.",
   alternates: { canonical: "/insights" },
   openGraph: {
-    title: "Insights | Summit AI Automation",
+    title: "AI Automation Insights | Summit Automates",
     description:
       "Field notes from building AI automation in production — playbooks, strategy, and implementation patterns.",
     url: `${siteUrl}/insights`,
+    images: [defaultOgImage],
     type: "website",
   },
   keywords: [

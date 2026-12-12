@@ -3,11 +3,11 @@ import { Mail, MapPin, MessageSquare } from "lucide-react";
 import { ContactFlow } from "@/components/contact-flow";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
-import { contactEmail, siteUrl } from "@/lib/site-content";
+import { contactEmail, defaultOgImage, siteUrl } from "@/lib/site-content";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Contact Summit Automates | Book an Automation Discovery Call",
+  title: "Contact Summit Automates | Book a Discovery Call",
   description:
     "Book a 30-minute discovery call with Summit Automates. We map your workflow, propose what to automate first, and quote the rollout. No commitment.",
   alternates: { canonical: "/contact" },
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     title: "Contact Summit Automates",
     description: "Book a 30-minute automation discovery call.",
     url: `${siteUrl}/contact`,
+    images: [defaultOgImage],
     type: "website",
   },
   keywords: [

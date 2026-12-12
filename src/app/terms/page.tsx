@@ -6,7 +6,7 @@ import { contactEmail, siteUrl } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Summit Automates",
-  description: "Terms governing use of the Summit Automates website and content.",
+  description: "The terms that govern use of the Summit Automates website, its content, and the information we publish about our AI automation services.",
   alternates: { canonical: "/terms" },
   robots: { index: true, follow: true },
 };

@@ -1,30 +1,12 @@
 import { CommandCenterEntry } from "@/components/command-center-entry";
-import { contactEmail, faqItems, siteUrl } from "@/lib/site-content";
+import { faqItems } from "@/lib/site-content";
 
+// The business entity (ProfessionalService) is defined once, site-wide, in the
+// root layout with @id /#organization. Don't redefine it here — a second entity
+// with a different name/areaServed gives search and AI engines conflicting facts.
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "ProfessionalService",
-      name: "Summit AI Automation Services",
-      url: siteUrl,
-      email: contactEmail,
-      description:
-        "Summit AI Automation Services builds practical AI automation systems for customer communication, lead handling, recruitment, document verification, reporting, and day-to-day business operations.",
-      areaServed: "Worldwide",
-      serviceType: [
-        "AI automation services",
-        "WhatsApp automation",
-        "CRM automation",
-        "recruitment automation",
-        "AI voice agents",
-        "business workflow automation",
-        "digital transformation",
-        "custom software development",
-        "CRM and ERP automation",
-        "smart business systems",
-      ],
-    },
     {
       "@type": "FAQPage",
       mainEntity: faqItems.map((item) => ({

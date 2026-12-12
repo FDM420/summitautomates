@@ -36,6 +36,8 @@ export type ServicePageConfig = {
   slug: string;
   navTitle: string;
   cardTitle: string;
+  /** Optional short <title> override (page titles should stay ~60 chars). */
+  metaTitle?: string;
   seoTitle: string;
   metaDescription: string;
   keywords: string[];
@@ -61,7 +63,7 @@ export const servicePages: ServicePageConfig[] = [
     cardTitle: "WhatsApp Automation Services",
     seoTitle: "WhatsApp Automation Services for Customer Support, Lead Handling, and Shared Inbox Workflows",
     metaDescription:
-      "Summit builds WhatsApp automation systems that reply faster, sort serious leads, transcribe voice notes, share conversations with teams, and keep customer handling organized.",
+      "Summit builds WhatsApp automation that replies faster, sorts serious leads, transcribes voice notes, and keeps customer conversations organized for your team.",
     keywords: [
       "WhatsApp automation services",
       "WhatsApp Business API automation",
@@ -273,7 +275,7 @@ export const servicePages: ServicePageConfig[] = [
     cardTitle: "Recruitment & HR Automation Services",
     seoTitle: "Recruitment Automation Services for CV Screening, Candidate Tracking, and Hiring Workflows",
     metaDescription:
-      "Summit builds recruitment automation systems that screen CVs, organize candidates, verify documents, schedule follow-up steps, and simplify hiring workflows for busy teams.",
+      "Summit builds recruitment automation that screens CVs, organizes candidates, verifies documents, and schedules follow-ups, so hiring teams move faster.",
     keywords: [
       "recruitment automation services",
       "AI CV screening",
@@ -483,9 +485,10 @@ export const servicePages: ServicePageConfig[] = [
     slug: "crm-ai-marketing-automation",
     navTitle: "CRM & AI Marketing",
     cardTitle: "CRM, Lead Management & AI Marketing Automation",
+    metaTitle: "CRM & AI Marketing Automation",
     seoTitle: "CRM & ERP Automation, Lead Management, and AI Marketing Automation Services",
     metaDescription:
-      "Summit builds CRM and ERP automation systems that capture leads, assign follow-ups, send reminders, connect sales and operations records, automate campaign tasks, and support AI marketing workflows.",
+      "Summit builds CRM and ERP automation that captures leads, assigns follow-ups, sends reminders, connects sales and operations, and runs AI marketing tasks.",
     keywords: [
       "CRM automation services",
       "ERP automation services",
@@ -697,9 +700,10 @@ export const servicePages: ServicePageConfig[] = [
     slug: "document-verification-security-automation",
     navTitle: "Document Verification & Security",
     cardTitle: "Document Verification, Security & Access Control Automation",
+    metaTitle: "Document Verification Automation",
     seoTitle: "Document Verification, Security Monitoring, and Access Control Automation Services",
     metaDescription:
-      "Summit builds document verification, security monitoring, and access control systems for OCR extraction, expiry tracking, compliance checks, audit trails, and staff access management.",
+      "Summit builds document verification and access control systems: OCR extraction, expiry tracking, compliance checks, audit trails, and staff access.",
     keywords: [
       "document verification automation",
       "OCR document extraction",
@@ -906,9 +910,10 @@ export const servicePages: ServicePageConfig[] = [
     slug: "workforce-operations-tracking",
     navTitle: "Workforce & Operations Tracking",
     cardTitle: "Workforce, Attendance & Operations Tracking Automation",
+    metaTitle: "Workforce & Operations Tracking",
     seoTitle: "Workforce Attendance, Operations Tracking, and Performance Automation Services",
     metaDescription:
-      "Summit builds workforce and operations tracking systems for attendance, GPS verification, shift management, productivity monitoring, daily reporting, and operational dashboards.",
+      "Summit builds workforce tracking for attendance, GPS verification, shifts, productivity, daily reports, and live operational dashboards.",
     keywords: [
       "workforce tracking automation",
       "attendance automation",
@@ -1121,7 +1126,7 @@ export const servicePages: ServicePageConfig[] = [
     seoTitle:
       "Endpoint & Device Management Services for Mobile, Laptop, and Desktop Fleets",
     metaDescription:
-      "Summit builds unified endpoint and device management systems — MDM for phones and tablets, laptop and desktop management, patch automation, security policies, remote support, and live fleet dashboards.",
+      "Summit builds endpoint and device management: MDM for phones and tablets, laptop and desktop control, patching, security policies, and fleet dashboards.",
     keywords: [
       "endpoint management services",
       "mobile device management MDM",
@@ -1353,7 +1358,7 @@ export const servicePages: ServicePageConfig[] = [
     seoTitle:
       "Forex & Trading Automation Services — MT5 EAs, AI Bots, Custom Indicators, Trading Portals",
     metaDescription:
-      "Summit builds forex and trading automation systems — MT4/MT5 Expert Advisors, AI-augmented trading bots, custom indicators, strategy backtesting, and trader portal dashboards.",
+      "Summit builds forex and trading automation: MT4/MT5 Expert Advisors, AI-augmented trading bots, custom indicators, backtesting, and trader portals.",
     keywords: [
       "forex trading automation",
       "MT5 expert advisor development",
@@ -1588,8 +1593,9 @@ export const servicePages: ServicePageConfig[] = [
     "slug": "ai-voice-agents",
     "navTitle": "AI Voice Agents",
     "cardTitle": "AI Voice Agents for Sales, Support & Call Centers",
+    "metaTitle": "AI Voice Agent Services",
     "seoTitle": "AI Voice Agent Services for Inbound and Outbound Calls, Lead Qualification, and Call Center Automation",
-    "metaDescription": "Summit builds AI voice agents that answer and make phone calls with a human-sounding voice, handle FAQs, qualify leads, book appointments, run reminders, and hand off to a live agent when needed. Every call is recorded, transcribed, and QA-scored.",
+    "metaDescription": "Summit builds AI voice agents that answer and make calls, handle FAQs, qualify leads, book appointments, and hand off to a live agent. Every call is recorded.",
     "keywords": [
       "AI voice agents",
       "AI voice calling agent",
@@ -1767,7 +1773,7 @@ export const servicePages: ServicePageConfig[] = [
     cardTitle: "AI Document & Content Generation",
     seoTitle: "AI Document & Content Generation Services for Business Plans, Proposals, Reports, and Compliance Packs",
     metaDescription:
-      "Summit builds AI document generation systems that turn a short brief into polished business plans, proposals, reports, and compliance document packs, with a human review step and rule checks before export to PDF.",
+      "Summit builds AI document generation that turns a short brief into business plans, proposals, reports, and compliance packs, with human review before export.",
     keywords: [
       "AI document generation services",
       "business plan generator",
@@ -1962,7 +1968,7 @@ export const servicePages: ServicePageConfig[] = [
     cardTitle: "AI Video & Media Generation",
     seoTitle: "AI Video & Media Generation Services for Short-Form, Social, and Ad Creative at Scale",
     metaDescription:
-      "Summit builds AI video and media generation systems that find trending topics, turn scripts into video, add captions and brand templates, and output ready-to-post social and ad creative without a full production crew.",
+      "Summit builds AI video generation that finds trending topics, turns scripts into captioned, on-brand videos, and outputs ready-to-post social and ad creative.",
     keywords: [
       "AI video generation services",
       "short-form video automation",
@@ -2154,7 +2160,7 @@ export const servicePages: ServicePageConfig[] = [
     cardTitle: "Custom Software, SaaS & Web Development",
     seoTitle: "Custom Software, SaaS Platform, and Web Development Services for Businesses and Startups",
     metaDescription:
-      "Summit designs and builds custom software end to end — multi-tenant SaaS platforms, marketplaces, internal tools, admin dashboards, and websites — shipped to production on a modern Next.js, FastAPI, and Postgres stack.",
+      "Summit designs and builds custom software end to end: SaaS platforms, marketplaces, internal tools, dashboards, and sites on Next.js, FastAPI, and Postgres.",
     keywords: [
       "custom software development",
       "SaaS development services",
@@ -2362,7 +2368,7 @@ export const servicePages: ServicePageConfig[] = [
     cardTitle: "AI Automation Services",
     seoTitle: "AI Automation Services for Business Operations, Customer Handling, and Reporting",
     metaDescription:
-      "Summit builds end-to-end AI automation systems that answer customers, sort leads, screen documents, generate reports, and remove repeated manual work across your business.",
+      "Summit builds end-to-end AI automation that answers customers, sorts leads, screens documents, generates reports, and removes repeated manual work.",
     keywords: [
       "AI automation services",
       "AI automation company",
@@ -2567,7 +2573,7 @@ export const servicePages: ServicePageConfig[] = [
     cardTitle: "Workflow Automation Services",
     seoTitle: "Workflow Automation Services for Approvals, Handoffs, and Business Processes",
     metaDescription:
-      "Summit builds workflow automation systems that move approvals, handoffs, follow-ups, and internal processes automatically — with clear owners, deadlines, and tracking.",
+      "Summit builds workflow automation that moves approvals, handoffs, follow-ups, and internal processes automatically, with clear owners and deadlines.",
     keywords: [
       "workflow automation services",
       "business process automation",
@@ -2772,7 +2778,7 @@ export const servicePages: ServicePageConfig[] = [
     cardTitle: "Digital Transformation Services",
     seoTitle: "Digital Transformation Services for Operations-Heavy Businesses",
     metaDescription:
-      "Summit helps businesses move from spreadsheets, paperwork, and manual coordination to connected digital systems — step by step, without disrupting daily operations.",
+      "Summit helps businesses move from spreadsheets, paperwork, and manual coordination to connected digital systems, step by step, without disrupting operations.",
     keywords: [
       "digital transformation services",
       "digital transformation company",
@@ -2977,7 +2983,7 @@ export const servicePages: ServicePageConfig[] = [
     cardTitle: "Real Estate Automation Services",
     seoTitle: "Real Estate Automation Services for Leads, Listings, and Client Follow-Up",
     metaDescription:
-      "Summit builds real estate automation systems that capture property leads from every channel, follow up automatically, organize listings, and keep agents focused on closing.",
+      "Summit builds real estate automation that captures property leads from every channel, follows up automatically, and organizes listings so agents can close.",
     keywords: [
       "real estate automation",
       "real estate lead follow-up automation",

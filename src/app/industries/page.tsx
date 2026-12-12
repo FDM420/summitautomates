@@ -4,18 +4,19 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { industries } from "@/lib/industries";
-import { siteUrl } from "@/lib/site-content";
+import { defaultOgImage, siteUrl } from "@/lib/site-content";
 
 export const metadata: Metadata = {
-  title: "Industries We Automate | Summit AI Automation",
+  title: "Industries We Automate | Summit Automates",
   description:
-    "Summit builds tailored AI automation for recruitment agencies, real estate teams, clinics, call centers, and other operations-heavy businesses. See the vertical playbooks.",
+    "Summit builds AI automation for recruitment agencies, real estate teams, clinics, call centers, and other operations-heavy businesses. See the playbooks.",
   alternates: { canonical: "/industries" },
   openGraph: {
     title: "Industries We Automate",
     description:
       "Vertical-specific AI automation playbooks for recruitment, real estate, healthcare, and call centers.",
     url: `${siteUrl}/industries`,
+    images: [defaultOgImage],
     type: "website",
   },
   keywords: [

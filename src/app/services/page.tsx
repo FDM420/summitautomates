@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { servicePages } from "@/lib/service-pages";
-import { siteUrl } from "@/lib/site-content";
+import { defaultOgImage, siteUrl } from "@/lib/site-content";
 
 type ServiceIconName = "chat" | "hiring" | "growth" | "security" | "operations";
 
@@ -105,16 +105,17 @@ function ServiceDirectoryIcon({ icon }: { icon: ServiceIconName }) {
 }
 
 export const metadata: Metadata = {
-  title: "Services | Summit AI Automation",
+  title: "Services: AI, Automation & Software | Summit Automates",
   description:
-    "Explore Summit's eleven connected automation and AI services — from WhatsApp, CRM, and recruitment to voice agents, document and video generation, and custom software.",
+    "Explore Summit's connected AI and automation services: WhatsApp, CRM, recruitment, voice agents, document and video generation, and custom software.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Services | Summit AI Automation",
+    title: "Services: AI, Automation & Software | Summit Automates",
     description: "Eleven connected automation and AI services for operations-heavy businesses.",
     url: `${siteUrl}/services`,
+    images: [defaultOgImage],
     type: "website",
   },
   keywords: [

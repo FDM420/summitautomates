@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServicePageEntry } from "@/components/service-page-entry";
 import { servicePageMap, servicePages } from "@/lib/service-pages";
-import { contactEmail, siteUrl } from "@/lib/site-content";
+import { brandName, defaultOgImage, siteUrl } from "@/lib/site-content";
 
 type ServicePageProps = {
   params: Promise<{ slug: string }>;
@@ -20,22 +20,28 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     return {};
   }
 
+  // Short, unique titles (~60 chars) so Google shows them in full. The longer
+  // seoTitle stays available as the descriptive social-share title.
+  const title = `${service.metaTitle ?? service.cardTitle} | ${brandName}`;
+
   return {
-    title: `${service.seoTitle} | Summit AI Automation Services`,
+    title,
     description: service.metaDescription,
     keywords: service.keywords,
     alternates: {
       canonical: `/services/${service.slug}`,
     },
     openGraph: {
-      title: `${service.seoTitle} | Summit AI Automation Services`,
+      title: service.seoTitle,
       description: service.metaDescription,
       url: `${siteUrl}/services/${service.slug}`,
-      type: "article",
+      type: "website",
+      siteName: brandName,
+      images: [defaultOgImage],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${service.cardTitle} | Summit AI Automation Services`,
+      title,
       description: service.metaDescription,
     },
   };
@@ -56,18 +62,12 @@ export default async function ServicePage({ params }: ServicePageProps) {
     "@graph": [
       {
         "@type": "Service",
-        name: `${service.cardTitle} | Summit AI Automation Services`,
+        name: service.cardTitle,
         serviceType: service.cardTitle,
         description: service.metaDescription,
-        provider: {
-          "@type": "Organization",
-          "@id": `${siteUrl}/#organization`,
-          name: "Summit AI Automation Services",
-          legalName: "Summit Systems (Pvt) Ltd",
-          url: siteUrl,
-          email: contactEmail,
-        },
-        areaServed: "Worldwide",
+        // Reference the single site-wide business entity (root layout) instead
+        // of redefining it — keeps name, legal name, and areaServed consistent.
+        provider: { "@id": `${siteUrl}/#organization` },
         url: `${siteUrl}/services/${service.slug}`,
       },
       {

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { insights, insightsBySlug } from "@/lib/insights";
-import { contactEmail, siteUrl } from "@/lib/site-content";
+import { contactEmail, defaultOgImage, siteUrl } from "@/lib/site-content";
 
 export function generateStaticParams() {
   return insights.map((post) => ({ slug: post.slug }));
@@ -21,7 +21,7 @@ export async function generateMetadata({
   if (!post) return { title: "Insight not found" };
 
   return {
-    title: `${post.title} | Summit Insights`,
+    title: post.title.length <= 42 ? `${post.title} | Summit Automates` : post.title,
     description: post.excerpt,
     alternates: { canonical: `/insights/${post.slug}` },
     keywords: post.keywords,
@@ -29,6 +29,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       url: `${siteUrl}/insights/${post.slug}`,
+      images: [defaultOgImage],
       type: "article",
       publishedTime: post.publishedAt,
     },
@@ -71,18 +72,10 @@ export default async function InsightPage({
         url: `${siteUrl}/insights/${post.slug}`,
         datePublished: post.publishedAt,
         dateModified: post.publishedAt,
-        author: {
-          "@type": "Organization",
-          name: "Summit AI Automation Services",
-          url: siteUrl,
-        },
-        publisher: {
-          "@type": "Organization",
-          name: "Summit AI Automation Services",
-          legalName: "Summit Systems (Pvt) Ltd",
-          url: siteUrl,
-          logo: { "@type": "ImageObject", url: `${siteUrl}/illustrations/ai-brain.svg` },
-        },
+        image: `${siteUrl}${defaultOgImage.url}`,
+        // Reference the single site-wide business entity (root layout).
+        author: { "@id": `${siteUrl}/#organization` },
+        publisher: { "@id": `${siteUrl}/#organization` },
         keywords: post.keywords.join(", "),
         articleSection: post.category,
       },
