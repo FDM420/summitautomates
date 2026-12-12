@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AppSetupButton } from "./crm-app/AppSetupButton";
 import { LogoutButton } from "./LogoutButton";
 import { isActive, NAV_ITEMS } from "./nav-items";
 
@@ -27,14 +28,17 @@ export function MobileTopBar({ user }: Props) {
     <>
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-white/8 px-3 md:hidden">
         <Link className="mono text-xs uppercase tracking-[0.2em] text-amber-300/90" href="/admin">Summit CRM</Link>
-        <button
-          aria-label="Open menu"
-          className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-white"
-          onClick={() => setOpen(true)}
-          type="button"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
+        <div className="flex items-center gap-2">
+          <AppSetupButton variant="bar" />
+          <button
+            aria-label="Open menu"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-white"
+            onClick={() => setOpen(true)}
+            type="button"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
       </header>
 
       {open ? (

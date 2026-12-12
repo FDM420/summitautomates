@@ -4,6 +4,7 @@ import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AppSetupButton } from "./crm-app/AppSetupButton";
 import { LogoutButton } from "./LogoutButton";
 import { isActive, NAV_ITEMS } from "./nav-items";
 
@@ -104,7 +105,11 @@ export function AdminSidebar({ user }: Props) {
         })}
       </nav>
 
-      <div className={`mt-auto border-t border-white/8 pt-4 ${expanded ? "" : "flex flex-col items-center gap-2"}`}>
+      <div className={`mt-auto ${expanded ? "mb-2" : "mb-2 flex justify-center"}`}>
+        <AppSetupButton variant={expanded ? "row" : "icon"} />
+      </div>
+
+      <div className={`border-t border-white/8 pt-4 ${expanded ? "" : "flex flex-col items-center gap-2"}`}>
         {expanded ? (
           <>
             <p className="truncate text-sm font-medium text-white">{user.name}</p>

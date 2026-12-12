@@ -1,7 +1,9 @@
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { PwaRegistrar } from "@/components/admin/crm-app/PwaRegistrar";
 import { MobileTopBar } from "@/components/admin/MobileTopBar";
 import { CallDock } from "@/components/whatsapp/CallDock";
 import { requireUser } from "@/lib/auth/current-user";
+import { vapidPublicKey } from "@/lib/push/notify";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +29,8 @@ export default async function AdminAppLayout({
       </div>
       {/* WhatsApp softphone — rings on any admin page while the CRM is open. */}
       <CallDock />
+      {/* Installable app + push alerts: service worker, install prompt, subscription sync. */}
+      <PwaRegistrar vapidPublicKey={vapidPublicKey()} />
     </div>
   );
 }

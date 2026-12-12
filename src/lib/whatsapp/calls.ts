@@ -1,6 +1,7 @@
 import { and, eq, inArray, isNull, lt, notInArray, or } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { contacts, whatsappCalls, whatsappMessages } from "@/lib/db/schema";
+import { notifyIncomingCall } from "@/lib/push/notify";
 import { clip } from "./decode";
 import { initiateCall, respondToCall, sendCallPermissionRequest } from "./graph";
 import { getOrCreateWaContact } from "./inbound";
@@ -102,7 +103,7 @@ export async function ingestCallEvent(
       await respondToCall({ callId: waCallId, action: "reject" }).catch(() => undefined);
       return;
     }
-    await db
+    const inserted = await db
       .insert(whatsappCalls)
       .values({
         contactId: contact.id,
@@ -112,7 +113,12 @@ export async function ingestCallEvent(
         event: "connect",
         sdpOffer: call.session.sdp,
       })
-      .onConflictDoNothing({ target: whatsappCalls.waCallId });
+      .onConflictDoNothing({ target: whatsappCalls.waCallId })
+      .returning({ id: whatsappCalls.id });
+    // Alert the team's devices once per call (a redelivered connect inserts
+    // nothing). Not awaited: the ring is short and the webhook must ack fast;
+    // notifyIncomingCall never throws.
+    if (inserted.length > 0) void notifyIncomingCall(contact.id, call.from);
     return;
   }
 

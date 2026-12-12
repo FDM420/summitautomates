@@ -513,3 +513,30 @@ export const providerQuota = pgTable(
   },
   (t) => [uniqueIndex("provider_quota_pk").on(t.method, t.period)],
 );
+
+/**
+ * Web Push subscriptions for the installable CRM app: one row per browser /
+ * device that turned on message alerts. `endpoint` is the push service URL
+ * (unique per device+browser); p256dh/auth are its encryption keys. Rows are
+ * deleted when the push service reports the subscription gone (404/410).
+ */
+export const pushSubscriptions = pgTable(
+  "push_subscriptions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    endpoint: text("endpoint").notNull(),
+    p256dh: text("p256dh").notNull(),
+    auth: text("auth").notNull(),
+    userAgent: text("user_agent"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSuccessAt: timestamp("last_success_at", { withTimezone: true }),
+    failureCount: integer("failure_count").notNull().default(0),
+  },
+  (t) => [
+    uniqueIndex("push_subscriptions_endpoint_idx").on(t.endpoint),
+    index("push_subscriptions_user_idx").on(t.userId),
+  ],
+);
