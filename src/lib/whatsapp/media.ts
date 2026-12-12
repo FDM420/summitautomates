@@ -1,29 +1,37 @@
+import { createReadStream } from "node:fs";
+import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { Readable } from "node:stream";
-import { Storage, type GetSignedUrlConfig } from "@google-cloud/storage";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { whatsappMessages } from "@/lib/db/schema";
 import { downloadMedia, getMediaInfo } from "./graph";
 
 /**
- * Media re-hosting to Cloud Storage.
+ * Media storage on a local volume (Railway persistent volume).
  *
  * Meta's media URLs expire in ~5 minutes and media ids in ~30 days, so on first
- * sight we copy the bytes into our own bucket and store ONLY the object key.
- * Runs on Cloud Run with Application Default Credentials (keyless).
+ * sight we copy the bytes onto our own disk and store ONLY the relative key
+ * (e.g. "whatsapp/media/<id>.jpg"). The key format is unchanged from the old
+ * Cloud Storage layout, so existing DB rows keep working; only the bytes now
+ * live on the mounted volume at MEDIA_DIR instead of a bucket.
  *
- * IAM the App Hosting service account needs on this project:
- *  - roles/storage.objectAdmin on the bucket (read/write objects)
- *  - roles/iam.serviceAccountTokenCreator on ITSELF (V4 signed URLs sign via
- *    the IAM Credentials API when no private key is present). Without it,
- *    signedReadUrl fails and the media route streams bytes instead.
- * Any failure leaves `media_key = meta:<id>` so it can be retried later.
+ * There is no signed-URL concept on a plain volume, so signedReadUrl always
+ * returns null and the media route streams the bytes through the app (which it
+ * already did as its fallback path). Any failure leaves `media_key = meta:<id>`
+ * so it can be retried later.
  */
-const BUCKET = process.env.GCS_BUCKET?.trim();
+const MEDIA_DIR = process.env.MEDIA_DIR?.trim() || "/data/media";
 
-const globalForGcs = globalThis as unknown as { __summitStorage?: Storage };
-function storage(): Storage {
-  return (globalForGcs.__summitStorage ??= new Storage());
+/** Resolve a stored key to an absolute path, refusing anything that would
+ *  escape MEDIA_DIR (keys are app-controlled, but never trust a path join). */
+function fullPath(key: string): string {
+  const base = path.resolve(MEDIA_DIR);
+  const p = path.resolve(base, key);
+  if (p !== base && !p.startsWith(base + path.sep)) {
+    throw new Error("media key escapes MEDIA_DIR");
+  }
+  return p;
 }
 
 /** "audio/ogg; codecs=opus" → "audio/ogg". */
@@ -51,27 +59,34 @@ const EXT: Record<string, string> = {
   "text/plain": "txt",
 };
 
+/** ext → mime, for inferring content-type when streaming a stored file. */
+const MIME_BY_EXT: Record<string, string> = Object.fromEntries(
+  Object.entries(EXT).map(([mime, ext]) => [ext, mime]),
+);
+
 export function extForMime(mime: string): string {
   const m = bareMime(mime);
   return EXT[m] ?? (m.split("/")[1]?.replace(/[^a-z0-9]/g, "") || "bin");
 }
 
 export function storageConfigured(): boolean {
-  return Boolean(BUCKET);
+  return Boolean(MEDIA_DIR);
+}
+
+async function writeKey(key: string, bytes: Buffer): Promise<void> {
+  const p = fullPath(key);
+  await mkdir(path.dirname(p), { recursive: true });
+  await writeFile(p, bytes);
 }
 
 /**
- * Copy an inbound Meta media object into our bucket and update the message row.
+ * Copy an inbound Meta media object onto our volume and update the message row.
  * Idempotent: if the row already has a non-`meta:` key, it's a no-op.
  */
 export async function rehostInboundMedia(
   messageId: string,
   mediaId: string,
 ): Promise<boolean> {
-  if (!BUCKET) {
-    console.warn("[media] GCS_BUCKET not set; leaving meta:<id> reference");
-    return false;
-  }
   try {
     const [row] = await db
       .select({ mediaKey: whatsappMessages.mediaKey })
@@ -87,10 +102,7 @@ export async function rehostInboundMedia(
 
     const mime = bareMime(info.mime_type);
     const key = `whatsapp/media/${messageId}.${extForMime(mime)}`;
-    await storage()
-      .bucket(BUCKET)
-      .file(key)
-      .save(bytes, { contentType: mime, resumable: false });
+    await writeKey(key, bytes);
 
     await db
       .update(whatsappMessages)
@@ -118,79 +130,64 @@ export function contentDisposition(filename: string | null | undefined, key: str
 }
 
 /**
- * Short-lived V4 signed URL so <img>/<video>/<audio> load the object directly
- * (with Range support). Returns null when signing isn't possible (e.g. the
- * runtime SA lacks token-creator) — callers fall back to streaming.
+ * No signed URLs on a plain volume — always null, so the media route streams
+ * the bytes through the app (its existing fallback path).
  */
 export async function signedReadUrl(
-  key: string,
-  minutes = 5,
-  filename?: string | null,
+  _key: string,
+  _minutes = 5,
+  _filename?: string | null,
 ): Promise<string | null> {
-  if (!BUCKET) return null;
-  try {
-    const cfg: GetSignedUrlConfig = {
-      version: "v4",
-      action: "read",
-      expires: Date.now() + minutes * 60_000,
-    };
-    if (filename) cfg.responseDisposition = contentDisposition(filename, key);
-    const [url] = await storage().bucket(BUCKET).file(key).getSignedUrl(cfg);
-    return url;
-  } catch (error) {
-    console.error("[media] signedReadUrl failed:", error);
-    return null;
-  }
+  return null;
 }
 
-/** Stream an object's bytes (fallback when signed URLs are unavailable). */
+/** Stream a stored object's bytes from the volume. */
 export async function readObject(
   key: string,
 ): Promise<{ stream: ReadableStream; contentType: string; size?: number } | null> {
-  if (!BUCKET) return null;
   try {
-    const file = storage().bucket(BUCKET).file(key);
-    const [meta] = await file.getMetadata();
-    const stream = Readable.toWeb(file.createReadStream()) as ReadableStream;
+    const p = fullPath(key);
+    const info = await stat(p);
+    if (!info.isFile()) return null;
+    const ext = key.split(".").pop()?.toLowerCase() ?? "";
+    const stream = Readable.toWeb(createReadStream(p)) as ReadableStream;
     return {
       stream,
-      contentType: (meta.contentType as string | undefined) ?? "application/octet-stream",
-      size: meta.size != null ? Number(meta.size) : undefined,
+      contentType: MIME_BY_EXT[ext] ?? "application/octet-stream",
+      size: info.size,
     };
   } catch (error) {
-    console.error("[media] readObject failed:", error);
+    // ENOENT is expected for historical media that never landed on this volume.
+    if ((error as NodeJS.ErrnoException)?.code !== "ENOENT") {
+      console.error("[media] readObject failed:", error);
+    }
     return null;
   }
 }
 
-/**
- * Prove the runtime can write + read + SIGN + delete in the bucket. `signing`
- * false means media still works (streamed) but the SA lacks token-creator.
- */
+/** Prove the runtime can write + read + delete on the volume. */
 export async function storageSelfTest(): Promise<{
   ok: boolean;
   bucket: string | null;
   signing?: boolean;
   error?: string;
 }> {
-  if (!BUCKET) return { ok: false, bucket: null, error: "GCS_BUCKET not set" };
   const key = `whatsapp/tmp/selftest-${Date.now()}.txt`;
-  const file = storage().bucket(BUCKET).file(key);
+  const p = fullPath(key);
   try {
-    await file.save("ok", { contentType: "text/plain", resumable: false });
-    const [meta] = await file.getMetadata();
-    let signing = false;
-    try {
-      await file.getSignedUrl({ version: "v4", action: "read", expires: Date.now() + 60_000 });
-      signing = true;
-    } catch {
-      signing = false;
-    }
-    return { ok: Boolean(meta?.name), bucket: BUCKET, signing };
+    await writeKey(key, Buffer.from("ok"));
+    const info = await stat(p);
+    await readFile(p);
+    // No signed URLs on a volume; the route streams bytes instead.
+    return { ok: info.size > 0, bucket: MEDIA_DIR, signing: false };
   } catch (error) {
-    return { ok: false, bucket: BUCKET, error: error instanceof Error ? error.message : String(error) };
+    return {
+      ok: false,
+      bucket: MEDIA_DIR,
+      error: error instanceof Error ? error.message : String(error),
+    };
   } finally {
-    await file.delete().catch(() => {});
+    await rm(p).catch(() => {});
   }
 }
 
@@ -200,11 +197,10 @@ export async function saveOutboundMedia(
   bytes: Buffer,
   mime: string,
 ): Promise<string | null> {
-  if (!BUCKET) return null;
   try {
     const m = bareMime(mime);
     const key = `whatsapp/outbound/${messageId}.${extForMime(m)}`;
-    await storage().bucket(BUCKET).file(key).save(bytes, { contentType: m, resumable: false });
+    await writeKey(key, bytes);
     return key;
   } catch (error) {
     console.error("[media] saveOutboundMedia failed:", error);
